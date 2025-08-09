@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <style>
+        /* CSS Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f5dc;
+            color: #5a3e36;
+            height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Page 1 Styles */
+        #page1 {
+            background: linear-gradient(135deg, #f5f5dc 0%, #e8d8c5 100%);
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #b76e79;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #8b5a2b;
+            animation: fadeIn 2s ease;
+        }
+        
+        .btn {
+            background-color: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .btn:hover {
+            background-color: #a05a65;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Page 2 Styles - Letter */
+        #page2 {
+            background: #f5f5dc;
+            display: none;
+        }
+        
+        .letter-container {
+            perspective: 1000px;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .letter {
+            background: #fff9f0;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transform: rotateX(90deg);
+            opacity: 0;
+            transition: all 1s ease;
+            border: 1px solid #e0d5c8;
+            position: relative;
+        }
+        
+        .letter.open {
+            transform: rotateX(0deg);
+            opacity: 1;
+        }
+        
+        .letter:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to right, #b76e79, #e8b5b5, #b76e79);
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin: 20px 0;
+            color: #b76e79;
+        }
+        
+        .letter-content {
+            min-height: 100px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: left;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+        
+        /* Typewriter cursor */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2rem;
+            background-color: #b76e79;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        #gallery-btn {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        /* Page 3 Styles - Gallery */
+        #page3 {
+            background: linear-gradient(135deg, #f5f5dc 0%, #e8d8c5 100%);
+            display: none;
+        }
+        
+        .gallery-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #b76e79;
+        }
+        
+        .photo-frame {
+            width: 90%;
+            max-width: 300px;
+            background-color: white;
+            border: 15px solid #e8d8c5;
+            border-radius: 5px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .photo-container {
+
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover .photo-container img {
+            transform: scale(1.05);
+        }
+        
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #b76e79;
+            margin-top: 10px;
+            text-align: center;
+            padding: 5px 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+        
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Title Page -->
+    <div class="page active" id="page1">
+        <h1 class="title">Happy Raksha Bandhan</h1>
+        <h2 class="subtitle">to my dearest shubhangi Di</h2>
+        <button class="btn" id="open-letter-btn">Click Here!!</button>
+        
+        <div style="position: absolute; top: 20%; left: 10%; font-size: 2rem; color: #e8b5b5;">🎀</div>
+        <div style="position: absolute; bottom: 25%; right: 15%; font-size: 2rem; color: #e8b5b5;" class="floating">💝</div>
+        <div style="position: absolute; top: 30%; right: 10%; font-size: 1.5rem; color: #b76e79;">✨</div>
+    </div>
+    
+    <!-- Page 2: Letter -->
+    <div class="page" id="page2">
+        <div class="letter-container">
+            <div class="letter" id="letter">
+                <div class="letter-title">A letter from your Brother</div>
+                <div class="letter-content" id="typewriter-text"></div>
+            </div>
+        </div>
+        <button class="btn" id="gallery-btn">Open Gallery</button>
+    </div>
+    
+    <!-- Page 3: Gallery -->
+    <div class="page" id="page3">
+        <h2 class="gallery-title">may be us!!</h2>
+        
+        <div class="photo-frame">
+            <div class="photo-container"><img src="C:\Users\acer\Downloads\download.jpeg" alt=""></div>
+            <div class="photo-caption">always Laughing Together</div>
+        </div>
+        
+        <div class="photo-frame">
+            <div class="photo-container"><img src="C:\Users\acer\Downloads\download (1).jpeg" alt=""></div>
+            <div class="photo-caption">Celebrating Together</div>
+        </div>
+        
+        <div class="photo-frame">
+            <div class="photo-container"><img src="C:\Users\acer\Downloads\rakhi.jpeg" alt=""></div>
+            <div class="photo-caption">Forever Bond</div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const openLetterBtn = document.getElementById('open-letter-btn');
+            const galleryBtn = document.getElementById('gallery-btn');
+            const letter = document.getElementById('letter');
+            const typewriterText = document.getElementById('typewriter-text');
+            
+            openLetterBtn.addEventListener('click', function() {
+                document.getElementById('page1').classList.remove('active');
+                document.getElementById('page2').style.display = 'flex';
+                
+                setTimeout(() => {
+                    document.getElementById('page2').classList.add('active');
+                    
+                    setTimeout(() => {
+                        letter.classList.add('open');
+                        
+                        const text = "I will annoy you your whole life... but with all love, and I hope our bond remains always as beautiful as ever.";
+                        let i = 0;
+                        
+                        function typeWriter() {
+                            if (i < text.length) {
+                                typewriterText.innerHTML = text.substring(0, i+1) + '<span class="typewriter-cursor"></span>';
+                                i++;
+                                setTimeout(typeWriter, 50);
+                            } else {
+                                typewriterText.innerHTML = text;
+                                setTimeout(() => {
+                                    galleryBtn.style.display = 'inline-block';
+                                    createHearts();
+                                }, 2000);
+                            }
+                        }
+                        
+                        typeWriter();
+                    }, 500);
+                }, 50);
+            });
+            
+            galleryBtn.addEventListener('click', function() {
+                document.getElementById('page2').classList.remove('active');
+                document.getElementById('page3').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('page3').classList.add('active');
+                }, 50);
+            });
+            
+            function createHearts() {
+                const colors = ['#ffb6c1', '#ff69b4', '#ff1493', '#ffc0cb', '#ffa07a'];
+                
+                setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = Math.random() * 100 + 'vh';
+                    heart.style.transform = `scale(${Math.random() * 2 + 1})`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    let start = Date.now();
+                    let duration = Math.random() * 3000 + 2000;
+                    
+                    function animate() {
+                        let timePassed = Date.now() - start;
+                        let progress = timePassed / duration;
+                        
+                        if (progress > 1) {
+                            progress = 1;
+                            heart.remove();
+                        }
+                        
+                        heart.style.opacity = 1 - progress;
+                        heart.style.transform = `translateY(${-progress * 100}px) scale(${1 + progress})`;
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        }
+                    }
+                    
+                    requestAnimationFrame(animate);
+                }, 300);
+            }
+            
+            const photoFrames = document.querySelectorAll('.photo-frame');
+            photoFrames.forEach(frame => {
+                frame.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
